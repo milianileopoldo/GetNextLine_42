@@ -18,7 +18,7 @@ char    *get_next_line(int fd)
     static  t_list  *head;
     char            *next_line;
 
-    // create_list(&list, fd) read through the head until it finds \n - count its length aswell
+    
 
 }
 
