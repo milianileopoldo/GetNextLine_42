@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: mleopold <mleopold@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/17 17:17:01 by marvin            #+#    #+#             */
-/*   Updated: 2026/12/17 17:17:01 by marvin           ###   ########.fr       */
+/*   Created: 2026/12/17 17:17:01 by mleopold          #+#    #+#             */
+/*   Updated: 2026/12/27 15:27:34 by mleopold         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,8 @@ typedef struct s_list
 } t_list;
 
 char    *get_next_line(int fd);
+int     ft_strlen(char *str);
+char	*ft_strjoin(const char *s1, const char *s2);
+char    *ft_strchr(const char *str, int chr);
 
 #endif
