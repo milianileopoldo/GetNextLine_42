@@ -29,14 +29,8 @@ char    *get_next_line(int fd)
 			latest_read[bytes_read] = '\0';		
 
 	keep_reading(fd, latest_read, bytes_read, &saved);
-	
-	if (find_index_of_newline(saved) == -1)
-	{
-		free(saved);
-		free(latest_read);
-		return (NULL);
-	}
-	next_line = ft_substr(saved, 0, find_index_of_newline(saved) + 1);
+	// *saved = ft_substr(saved, find_nl(saved) + 1, ft_strlen(saved) - find_nl(saved));
+	// next_line = ft_substr(saved, 0, find_nl(saved) + 1);
 	printf(next_line);
 }
 
@@ -55,14 +49,16 @@ void	keep_reading(int fd,char *latest_read, ssize_t bytes_read, char **saved)
 	{
 		bytes_read = read(fd, latest_read, BUFFER_SIZE);
 		if (bytes_read > 0)
+		{
 			latest_read[bytes_read] = '\0';
 			temp = ft_strjoin(*saved, latest_read);
 			free(*saved);
 			*saved = temp;
+		}
 	}
 }
 
-static int	find_index_of_newline(char *saved)
+static int	find_nl(char *saved)
 {
 	int i;
 
@@ -77,3 +73,21 @@ static int	find_index_of_newline(char *saved)
 }
 
 
+// char *extract_line(char **saved)
+// {
+//     char    *next_line;
+//     char    *temp;
+//     int     nl_index;
+
+//     nl_index = find_nl(*saved);
+//     if (nl_index >= 0)
+//     {
+//         next_line = ft_substr(*saved, 0, nl_index + 1);
+//         temp = ft_substr(*saved, nl_index + 1,
+//             ft_strlen(*saved) - (nl_index + 1));
+//         free(*saved);
+//         *saved = temp;
+//         return (next_line);
+//     }
+//     return (NULL);
+// }
