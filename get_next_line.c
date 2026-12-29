@@ -14,67 +14,76 @@
 
 char    *get_next_line(int fd)
 {
-	static  char *saved; // keeps content that hasn't been returned yet
-    char        *buffer;
-    char        *next_line;
-    ssize_t      bytes_read;
+    static char        *saved;
+    char                *buffer;
+    char                *line;
 
-    if (!saved)
-        saved = ft_strdup("");
+    // error handling
+	if (fd < 0 || BUFFER_SIZE <= 0 || read(fd, 0, 0) < 0)
+		return (NULL);
     buffer = malloc(BUFFER_SIZE + 1);
-    if (buffer == NULL || saved == NULL)
+    if (buffer == NULL)
         return(NULL);
-
-    bytes_read = read(fd, buffer, BUFFER_SIZE);
-    if (bytes_read > 0 || bytes_read == 0)
-    {
-        buffer[bytes_read] = '\0';
-        next_line = find_nextline(&buffer);
-        *saved = keep_leftover(&buffer, &saved);
-    }
-    else if (bytes_read < 0 || !(next_line))
-        free_ptr(saved, buffer);
-    return (next_line);
+    if (!saved)
+		saved = ft_strdup("");
+	if (read_file(fd, buffer, &saved) == -1)
+        return (NULL);
+    line = find_line(saved);
+    saved = find_nextline(saved, line);
+    return (line);
 }
 
-static char *find_nextline(char **buffer)
+static int read_file(int fd, char *buffer, char **saved)
 {
-    int len;
-    char *next_line;
+    ssize_t      bytes_read;
+    char        *temp;
 
-    len = 0;
-    while ((*buffer)[len])
+    bytes_read = 0;
+    while (!ft_strchr(*saved, '\n'))
     {
-        if ((*buffer)[len] == '\n') // finds \n
+        bytes_read = read(fd, buffer, BUFFER_SIZE);
+        if (bytes_read <= 0)
             break;
-        len++;
+        buffer[bytes_read] = '\0';
+        temp = ft_strjoin(*saved, buffer);
+        if (!temp)
+            return(free(temp), -1);
+        free(*saved);
+        *saved = temp;
     }
-    next_line = ft_substr((*buffer), 0, len + 1);
-    return (next_line);
+    if (bytes_read > 0 || bytes_read == 0)
+        buffer[bytes_read] = '\0';
+    if (bytes_read < 0)
+        return(free(buffer), 0);
+    return (1); // -1
 }
 
-static void free_ptr(char *saved, char *buffer)
+static char *find_line(char *buffer)
 {
-    free(saved);
-    free(buffer);
-    return ;
+    int     i;
+    char    *line;
+
+    if (!buffer)
+		return (NULL);
+    i = 0;
+    while (buffer[i] && buffer[i] != '\n')
+        i++;
+    if (buffer[i] == '\n')
+        i++;
+    line = ft_substr(buffer, 0, i);
+    return (line);
 }
 
-static char keep_leftover(char **buffer, char **saved)
+static char *find_nextline(char *saved, char *line)
 {
-    char    *temp;
-    int     len;
-
-    len = 0;
-    while ((*buffer)[len] && (*buffer)[len] != '\n')
-        len++;
-
-    if ((*buffer)[len] == '\n')
-        len++;
-
-    temp = ft_substr(*buffer, len, ft_strlen(*buffer) - len);
-    free(*saved);
-    *saved = temp;
-    return (*saved);
+    char    *leftover;
+    int     skip;
+    int     total_len;
+    
+    total_len = ft_strlen(saved);
+    // if (!total_len)
+    //     return(free(saved));
+    skip = ft_strlen(line);
+    leftover = ft_substr(saved, skip, total_len - skip);
+    return (leftover);
 }
-
