@@ -6,17 +6,18 @@ int main(void)
 {
     int     fd;
     char    *line;
+    int     count;
 
     fd = open("test.txt", O_RDONLY);
-    if (fd == -1)
+    if (fd < 0)
         return (1);
-
-    line = get_next_line(fd);
-    while (line != NULL)
+    count = 1;
+    while ((line = get_next_line(fd)) != NULL)
     {
-        printf("%s", line);
+        printf("Line %d: %s", count, line);
+        printf("Returned length: %zu\n", ft_strlen(line));
         free(line);
-        line = get_next_line(fd);
+        count++;
     }
     close(fd);
     return (0);
