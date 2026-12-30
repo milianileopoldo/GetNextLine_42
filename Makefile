@@ -15,12 +15,8 @@ NAME = get_next_line
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-SRCS = trial.c\
-       main.c\
-	   ft_strdup.c\
-	   ft_strlen.c\
-	   ft_strjoin.c\
-	   ft_substr.c\
+SRCS = get_next_line.c\
+		get_next_line_utils.c 
 
 OBJS = $(SRCS:.c=.o)
 
